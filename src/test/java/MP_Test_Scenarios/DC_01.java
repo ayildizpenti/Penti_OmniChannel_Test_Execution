@@ -4,17 +4,30 @@ import MAO.StockUtils;
 import Trendyol.OrderUtils;
 import org.testng.annotations.Test;
 
-public class MP_01 {
+public class DC_01 {
 
     // MP Single Line TY Scenario
-    //Item A - 2 qty
+    //Item A - 2 qty - 1302
 
-    String ItemA = "PLNADGST22IY003";
+    String ItemA = "PHLIGLQH18SK003";
     String ItemA_barcode="6300249093301";
     String Location = "1302";
-    int quantity= 30;
+    int quantity= 5;
     int orderqunatity = 2;
     boolean resetOtherLocations= true;
+    String orderNo;
+
+    @Test
+    void createTYOrder() throws Exception {
+
+        orderNo =
+                OrderUtils.createOrder(
+                        ItemA_barcode, orderqunatity
+                );
+        System.out.println(
+                "Created Order : "
+                        + orderNo);
+    }
 
     @Test
     public void stockPreparation() throws Exception {
@@ -27,18 +40,7 @@ public class MP_01 {
         );
     }
 
-    @Test
-    void createTYOrder() throws Exception {
 
-        String orderNo =
-                OrderUtils.createOrder(
-                        ItemA_barcode, orderqunatity
 
-                );
-
-        System.out.println(
-                "Created Order : "
-                        + orderNo);
-    }
 
 }
