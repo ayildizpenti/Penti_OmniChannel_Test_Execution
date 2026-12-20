@@ -3,7 +3,6 @@ pipeline {
 
     environment {
         MAVEN_HOME = 'C:\\Maven\\apache-maven-3.10.3'
-        PATH = "${MAVEN_HOME}\\bin;${env.PATH}"
     }
 
     stages {
@@ -26,5 +25,16 @@ pipeline {
             }
         }
 
+        stage('Playwright Testleri') {
+            steps {
+                bat '"C:\\Maven\\apache-maven-3.10.3\\bin\\mvn.cmd" test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+        }
     }
 }
