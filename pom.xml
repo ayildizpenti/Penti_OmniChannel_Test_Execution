@@ -48,6 +48,26 @@
             <version>7.11.0</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>
 
+    </dependencies>
+    <!-- Jenkins ve Maven Test Yapilandirmasi -->
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.6.1</version>
+
+                <configuration>
+                    <includes>
+                        <include>**/DC_01.java</include>
+                        <include>**/DC_02.java</include>
+                    </includes>
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+    </build>
 </project>
