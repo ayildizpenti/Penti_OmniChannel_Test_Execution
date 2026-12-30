@@ -20,32 +20,25 @@ pipeline {
             steps {
                 script {
 
-                    currentBuild.displayName = "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
+                    currentBuild.displayName =
+                        "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
 
+                    // Önceki çalıştırmadan kalan dosyayı sil
+                    bat 'if exist order-number.txt del order-number.txt'
+
+                    // Seçilen testi çalıştır
                     if (params.TEST_CLASS == 'ALL') {
                         bat 'mvn clean test'
                     } else {
                         bat "mvn clean test -Dtest=${params.TEST_CLASS}"
                     }
 
-                    // Test loglarından sipariş numarasını oku
-                    def logFile = 'target/surefire-reports'
+                    // Sipariş numarasını dosyadan oku
+                    if (fileExists('order-number.txt')) {
 
-                    def orderNumber = bat(
-                        script: '''
-                            @echo off
-                            findstr /S /C:"Created Order :" target\\surefire-reports\\*.txt
-                            exit /b 0
-                        ''',
-                        returnStdout: true
-                    ).trim()
+                        def orderNo = readFile('order-number.txt').trim()
 
-                    if (orderNumber) {
-                        def matcher = (orderNumber =~ /Created Order\\s*:\\s*(\\d+)/)
-
-                        if (matcher.find()) {
-                            def orderNo = matcher.group(1)
-
+                        if (orderNo) {
                             currentBuild.displayName =
                                 "#${env.BUILD_NUMBER} - ${params.TEST_CLASS} - ${orderNo}"
 
@@ -56,6 +49,7 @@ pipeline {
                 }
             }
         }
+
     }
 
     post {
