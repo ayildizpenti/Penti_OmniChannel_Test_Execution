@@ -3,47 +3,52 @@ pipeline {
     environment {
         PATH = "C:\\Maven\\apache-maven-3.10.3\\bin;${env.PATH}"
     }
-    parameters {
-        choice(
-            name: 'MarketPlace Test Senaryoları',
-            choices: [
-                'MP_SingleLine_Ekol',
-                'MP_MultiLine_Ekol',
-                'ALL'
-            ],
-            description: 'Çalıştırmak istediğiniz testi seçin'
-        )
-    }
+  parameters {
+      choice(
+          name: 'TEST_CLASS',
+          choices: [
+              'MP_SingleLine_Ekol',
+              'MP_MultiLine_Ekol',
+              'ALL'
+          ],
+          description: 'Çalıştırılacak senaryoyu seçin'
+      )
+
+      string(
+          name: 'REPEAT_COUNT',
+          defaultValue: '1',
+          description: 'Test kaç defa çalıştırılsın? Örnek: 10'
+      )
+  }
 
     stages {
         stage('Run Tests') {
             steps {
                 script {
 
-                    currentBuild.displayName =
-                        "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
+                    int repeatCount
 
-                    // Önceki çalıştırmadan kalan dosyayı sil
-                    bat 'if exist order-number.txt del order-number.txt'
-
-                    // Seçilen testi çalıştır
-                    if (params.TEST_CLASS == 'ALL') {
-                        bat 'mvn clean test'
-                    } else {
-                        bat "mvn clean test -Dtest=${params.TEST_CLASS}"
+                    try {
+                        repeatCount = params.REPEAT_COUNT.trim().toInteger()
+                    } catch (Exception e) {
+                        error('Tekrar sayısı geçerli bir tam sayı olmalıdır.')
                     }
 
-                    // Sipariş numarasını dosyadan oku
-                    if (fileExists('order-number.txt')) {
+                    if (repeatCount < 1 || repeatCount > 100) {
+                        error('Tekrar sayısı 1 ile 100 arasında olmalıdır.')
+                    }
 
-                        def orderNo = readFile('order-number.txt').trim()
+                    currentBuild.displayName =
+                        "#${env.BUILD_NUMBER} - ${params.TEST_CLASS} - ${repeatCount} Tekrar"
 
-                        if (orderNo) {
-                            currentBuild.displayName =
-                                "#${env.BUILD_NUMBER} - ${params.TEST_CLASS} - ${orderNo}"
+                    for (int i = 1; i <= repeatCount; i++) {
 
-                            currentBuild.description =
-                                "Senaryo: ${params.TEST_CLASS} | Sipariş: ${orderNo}"
+                        echo "========== TEST ${i}/${repeatCount} =========="
+
+                        if (params.TEST_CLASS == 'ALL') {
+                            bat 'mvn test'
+                        } else {
+                            bat "mvn test -Dtest=${params.TEST_CLASS}"
                         }
                     }
                 }
