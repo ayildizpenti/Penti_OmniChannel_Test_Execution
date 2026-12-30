@@ -54,7 +54,7 @@ pipeline {
                         if (params.TEST_CLASS == 'ALL') {
                             bat 'mvn test'
                         } else {
-                            bat "mvn test -Dtest=${params.TEST_CLASS}"
+                            bat "mvn test -DRESET_OTHER_LOCATIONS=${params.RESET_OTHER_LOCATIONS}"
                         }
 
                         // Sipariş numaralarını oku

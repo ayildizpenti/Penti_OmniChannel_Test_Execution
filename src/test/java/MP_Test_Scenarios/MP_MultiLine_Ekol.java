@@ -25,7 +25,9 @@ public class MP_MultiLine_Ekol {
     String Location = "1302";
     int quantity = 5;
 
-    boolean resetOtherLocations = true;
+    boolean resetOtherLocations = Boolean.parseBoolean(
+            System.getProperty("RESET_OTHER_LOCATIONS", "true")
+    );
 
 
     // ANA TEST SENARYOSU
