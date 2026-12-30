@@ -19,11 +19,17 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    if (params.TEST_CLASS == 'ALL') {
-                        bat 'mvn clean test'
-                    } else {
-                        bat "mvn clean test -Dtest=${params.TEST_CLASS}"
-                    }
+                    // Jenkins Build ekranında senaryo adını göster
+                        currentBuild.displayName = "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
+
+                        // Build açıklamasına da senaryoyu ekle
+                        currentBuild.description = "Çalıştırılan Senaryo: ${params.TEST_CLASS}"
+
+                        if (params.TEST_CLASS == 'ALL') {
+                            bat 'mvn clean test'
+                        } else {
+                            bat "mvn clean test -Dtest=${params.TEST_CLASS}"
+                        }
                 }
             }
         }
