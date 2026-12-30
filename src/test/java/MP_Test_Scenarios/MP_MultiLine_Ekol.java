@@ -9,17 +9,21 @@ public class DC_02 {
     // MP Single Line TY Scenario
     //Item A - 2 qty - 1302
 
-    String ItemA = "PLSEAMSS11IY002";
-    String ItemA_barcode="6300249093349";
-    String ItemB = "PLSEAMSS11IY006";
+    // Sipariş oluşturmak için kullanılan Item bilgileri ve sipariş adetleri
     String ItemB_barcode="6300249093356";
-    String Location = "1302";
-    int quantity= 5;
+    String ItemA_barcode="6300249093349";
     int orderqunatityItemA = 2;
     int orderqunatityItemB = 3;
-    boolean resetOtherLocations= true;
     String orderNo;
 
+    //Item sıfırlamak için kullanılan bilgiler
+    String ItemB = "PLSEAMSS11IY006";
+    String ItemA = "PLSEAMSS11IY002";
+    String Location = "1302";
+    int quantity= 5;
+    boolean resetOtherLocations= true;//Diğer locationları sıfırlamak için kullanılan bilgi
+
+    //TY sipariş oluşturma istediği 
     @Test
     void createTYOrder() throws Exception {
 

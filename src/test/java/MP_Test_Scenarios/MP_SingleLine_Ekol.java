@@ -4,18 +4,21 @@ import MAO.StockUtils;
 import Trendyol.OrderUtils;
 import org.testng.annotations.Test;
 
-public class DC_01 {
+public class Single_Line_OrderCreation_Ekol {
 
     // MP Single Line TY Scenario
     //Item A - 2 qty - 1302
 
-    String ItemA = "PHLIGLQH18SK003";
+    // Sipariş oluşturmak için kullanılan Item bilgileri ve sipariş adetleri
     String ItemA_barcode="6300249093301";
+    int orderqunatity = 2;
+    String orderNo;
+
+    //Item sıfırlamak için kullanılan bilgiler
+    String ItemA = "PLSEAMSS11IY001";
     String Location = "1302";
     int quantity= 5;
-    int orderqunatity = 2;
-    boolean resetOtherLocations= true;
-    String orderNo;
+    boolean resetOtherLocations= true;//Diğer locationları sıfırlamak için kullanılan bilgi
 
     @Test
     void createTYOrder() throws Exception {
@@ -28,6 +31,8 @@ public class DC_01 {
                 "Created Order : "
                         + orderNo);
     }
+
+
 
     @Test
     public void stockPreparation() throws Exception {

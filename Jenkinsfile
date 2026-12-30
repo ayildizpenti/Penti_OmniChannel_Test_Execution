@@ -1,40 +1,36 @@
 pipeline {
     agent any
 
-    environment {
-        MAVEN_HOME = 'C:\\Maven\\apache-maven-3.10.3'
+    parameters {
+        choice(
+            name: 'TEST_CLASS',
+            choices: [
+                'MP_SingleLine_Ekol',
+                'MP_MultiLine_Ekol',
+                'ALL'
+            ],
+            description: 'Çalıştırmak istediğiniz testi seçin'
+        )
     }
 
     stages {
-
-        stage('GitHub Checkout') {
+        stage('Run Tests') {
             steps {
-                checkout scm
-            }
-        }
-
-        stage('Java Kontrol') {
-            steps {
-                bat 'java -version'
-            }
-        }
-
-        stage('Maven Kontrol') {
-            steps {
-                bat '"C:\\Maven\\apache-maven-3.10.3\\bin\\mvn.cmd" -version'
-            }
-        }
-
-        stage('Playwright Testleri') {
-            steps {
-                bat '"C:\\Maven\\apache-maven-3.10.3\\bin\\mvn.cmd" test'
+                script {
+                    if (params.TEST_CLASS == 'ALL') {
+                        bat 'mvn clean test'
+                    } else {
+                        bat "mvn clean test -Dtest=${params.TEST_CLASS}"
+                    }
+                }
             }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+            junit allowEmptyResults: true,
+                  testResults: 'target/surefire-reports/*.xml'
         }
     }
 }
