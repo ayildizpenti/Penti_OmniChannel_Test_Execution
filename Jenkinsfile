@@ -35,6 +35,7 @@ pipeline {
                         script: '''
                             @echo off
                             findstr /S /C:"Created Order :" target\\surefire-reports\\*.txt
+                            exit /b 0
                         ''',
                         returnStdout: true
                     ).trim()
