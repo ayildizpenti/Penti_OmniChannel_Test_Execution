@@ -37,8 +37,10 @@ public class MP_SingleLine_Ekol {
             System.out.println("TEST BAŞARILI");
             System.out.println("Created Order : " + orderNo);
             java.nio.file.Files.writeString(
-                    java.nio.file.Path.of("order-number.txt"),
-                    String.valueOf(orderNo)
+                    java.nio.file.Path.of("order-numbers.txt"),
+                    String.valueOf(orderNo) + System.lineSeparator(),
+                    java.nio.file.StandardOpenOption.CREATE,
+                    java.nio.file.StandardOpenOption.APPEND
             );
 
         } catch (Exception e) {
