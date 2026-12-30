@@ -5,7 +5,7 @@ pipeline {
     }
     parameters {
         choice(
-            name: 'TEST_CLASS',
+            name: 'MarketPlace Test Senaryoları',
             choices: [
                 'MP_SingleLine_Ekol',
                 'MP_MultiLine_Ekol',
