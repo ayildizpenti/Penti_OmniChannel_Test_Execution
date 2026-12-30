@@ -44,6 +44,7 @@ public class MP_MultiLine_Ekol {
 
             System.out.println("TEST BAŞARILI");
             System.out.println("Created Order : " + orderNo);
+            System.out.println("Reset Other Locations: " + resetOtherLocations);
             java.nio.file.Files.writeString(
                     java.nio.file.Path.of("order-numbers.txt"),
                     String.valueOf(orderNo) + System.lineSeparator(),
