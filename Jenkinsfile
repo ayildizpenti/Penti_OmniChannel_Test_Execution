@@ -1,6 +1,8 @@
 pipeline {
     agent any
-
+    environment {
+        PATH = "C:\\Maven\\apache-maven-3.10.3\\bin;${env.PATH}"
+    }
     parameters {
         choice(
             name: 'TEST_CLASS',
