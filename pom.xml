@@ -48,26 +48,27 @@
             <version>7.11.0</version>
             <scope>test</scope>
         </dependency>
-
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-java-commons</artifactId>
+            <version>2.29.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <!-- Jenkins ve Maven Test Yapilandirmasi -->
     <build>
         <plugins>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
-
                 <configuration>
                     <includes>
-                        <include>**/DC_01.java</include>
-                        <include>**/DC_02.java</include>
+                        <include>**/MP_SingleLine_Ekol.java</include>
+                        <include>**/MP_MultiLine_Ekol.java</include>
                     </includes>
                 </configuration>
-
             </plugin>
-
         </plugins>
     </build>
 </project>
