@@ -19,17 +19,39 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    // Jenkins Build ekranında senaryo adını göster
-                        currentBuild.displayName = "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
 
-                        // Build açıklamasına da senaryoyu ekle
-                        currentBuild.description = "Çalıştırılan Senaryo: ${params.TEST_CLASS}"
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} - ${params.TEST_CLASS}"
 
-                        if (params.TEST_CLASS == 'ALL') {
-                            bat 'mvn clean test'
-                        } else {
-                            bat "mvn clean test -Dtest=${params.TEST_CLASS}"
+                    if (params.TEST_CLASS == 'ALL') {
+                        bat 'mvn clean test'
+                    } else {
+                        bat "mvn clean test -Dtest=${params.TEST_CLASS}"
+                    }
+
+                    // Test loglarından sipariş numarasını oku
+                    def logFile = 'target/surefire-reports'
+
+                    def orderNumber = bat(
+                        script: '''
+                            @echo off
+                            findstr /S /C:"Created Order :" target\\surefire-reports\\*.txt
+                        ''',
+                        returnStdout: true
+                    ).trim()
+
+                    if (orderNumber) {
+                        def matcher = (orderNumber =~ /Created Order\\s*:\\s*(\\d+)/)
+
+                        if (matcher.find()) {
+                            def orderNo = matcher.group(1)
+
+                            currentBuild.displayName =
+                                "#${env.BUILD_NUMBER} - ${params.TEST_CLASS} - ${orderNo}"
+
+                            currentBuild.description =
+                                "Senaryo: ${params.TEST_CLASS} | Sipariş: ${orderNo}"
                         }
+                    }
                 }
             }
         }
